@@ -100,7 +100,7 @@ export const GeneratedNotePreview: React.FC<GeneratedNotePreviewProps> = ({
             className="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity bg-transparent border-0 p-0 text-left"
             title={isCollapsed ? "Click to expand note preview" : "Click to collapse note preview"}
           >
-            <span className="text-sm">{isCollapsed ? '📁' : '📝'}</span>
+            <span className="emoji text-sm">{isCollapsed ? '📁' : '📝'}</span>
             <span className="text-xs uppercase font-bold text-neutral-300 tracking-wider">
               {title}
             </span>
@@ -131,7 +131,7 @@ export const GeneratedNotePreview: React.FC<GeneratedNotePreviewProps> = ({
             onClick={() => setIsModalOpen(true)}
             title="Open in a large dedicated window for full focus editing"
           >
-            <span>✏️</span>
+            <span className="emoji">✏️</span>
             <span>Edit in Window</span>
           </button>
 
@@ -144,7 +144,7 @@ export const GeneratedNotePreview: React.FC<GeneratedNotePreviewProps> = ({
             onClick={handleCopy}
             title="Copy current preview text directly to clipboard"
           >
-            <span>{copied ? '✓' : '📋'}</span>
+            <span className="emoji">{copied ? '✓' : '📋'}</span>
             <span>{copied ? 'Copied!' : 'Quick Copy Note'}</span>
           </button>
         </div>

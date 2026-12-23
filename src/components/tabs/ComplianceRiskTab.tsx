@@ -384,7 +384,7 @@ Comments: ${comments.trim()}`;
             <span className="text-xs font-semibold text-text-muted">
               Subject Preview:
             </span>
-            <code className="text-xs font-bold text-white font-mono bg-surface-3 px-2.5 py-1 rounded-md border border-border shadow-sm">
+            <code className="subject-preview-badge text-xs font-bold text-white font-mono bg-surface-3 px-2.5 py-1 rounded-md border border-blue-500/40 shadow-sm">
               {generateTitle()}
             </code>
           </div>
@@ -489,12 +489,12 @@ Comments: ${comments.trim()}`;
                   id="cr_dnc_dropdown"
                   value={dncReason}
                   onChange={(e) => handleSelectDnc(e.target.value as RiskDncReason)}
-                  className={`text-xs font-semibold py-1.5 px-3 pr-7 rounded-md border cursor-pointer appearance-none transition-all ${
+                  className={`dnc-dropdown text-xs font-semibold py-1.5 px-3 pr-7 rounded-md border cursor-pointer appearance-none transition-all ${
                     isDnc && dncReason === '3_days_over_4_hours'
                       ? 'bg-blue-600/20 border-blue-500 text-blue-200 ring-2 ring-blue-500/30 font-bold'
                       : isDnc && dncReason !== '3_days_over_4_hours'
-                      ? 'bg-amber-600/20 border-amber-500 text-amber-200 ring-2 ring-amber-500/30 font-bold'
-                      : 'bg-surface-3 hover:bg-surface-4 text-text border-border'
+                      ? 'dnc-dropdown-active bg-amber-600/20 border-amber-400 text-amber-200 ring-2 ring-amber-500/30 font-bold'
+                      : 'bg-surface-3 hover:border-amber-500/50 text-text border-amber-500/30'
                   }`}
                   title="Select DNC Option"
                 >
@@ -842,10 +842,10 @@ Comments: ${comments.trim()}`;
                     type="button"
                     onClick={() => setExperiencing('')}
                     disabled={!experiencing}
-                    className={`px-2 py-1 text-xs font-medium rounded border transition-colors ${
+                    className={`inline-clear-btn px-2 py-1 text-xs font-medium rounded border transition-colors ${
                       experiencing
-                        ? 'border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-300 cursor-pointer'
-                        : 'border-border bg-surface-2 text-text-muted opacity-40 cursor-not-allowed'
+                        ? 'border-red-500/50 bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer'
+                        : 'border-red-500/25 bg-red-500/5 text-red-400/60 opacity-75 cursor-not-allowed'
                     }`}
                     title="Clear reason for call"
                   >
@@ -902,10 +902,10 @@ Comments: ${comments.trim()}`;
                     type="button"
                     onClick={() => setLackUsage('')}
                     disabled={!lackUsage}
-                    className={`px-2 py-1 text-xs font-medium rounded border transition-colors ${
+                    className={`inline-clear-btn px-2 py-1 text-xs font-medium rounded border transition-colors ${
                       lackUsage
-                        ? 'border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-300 cursor-pointer'
-                        : 'border-border bg-surface-2 text-text-muted opacity-40 cursor-not-allowed'
+                        ? 'border-red-500/50 bg-red-500/15 hover:bg-red-500/25 text-red-300 cursor-pointer'
+                        : 'border-red-500/25 bg-red-500/5 text-red-400/60 opacity-75 cursor-not-allowed'
                     }`}
                     title="Clear lack of usage reason"
                   >

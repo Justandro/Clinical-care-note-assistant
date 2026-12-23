@@ -585,7 +585,7 @@ Comments: ${comments.trim()}`;
             <span className="text-xs font-semibold text-text-muted">
               Subject Preview:
             </span>
-            <code className="text-xs font-bold text-white font-mono bg-surface-3 px-2.5 py-1 rounded-md border border-border shadow-sm">
+            <code className="subject-preview-badge text-xs font-bold text-white font-mono bg-surface-3 px-2.5 py-1 rounded-md border border-blue-500/40 shadow-sm">
               {generateTitle()}
             </code>
           </div>
@@ -844,10 +844,10 @@ Comments: ${comments.trim()}`;
                   id="cc_dnc_dropdown"
                   value={dncReason}
                   onChange={(e) => handleSelectDnc(e.target.value as DncReason)}
-                  className={`text-xs font-semibold py-1.5 px-3 pr-7 rounded-md border cursor-pointer appearance-none transition-all ${
+                  className={`dnc-dropdown text-xs font-semibold py-1.5 px-3 pr-7 rounded-md border cursor-pointer appearance-none transition-all ${
                     isDnc
-                      ? 'bg-amber-600/20 border-amber-500 text-amber-200 ring-2 ring-amber-500/30 font-bold'
-                      : 'bg-surface-3 hover:bg-surface-4 text-text border-border'
+                      ? 'dnc-dropdown-active bg-amber-600/20 border-amber-400 text-amber-200 ring-2 ring-amber-500/30 font-bold'
+                      : 'bg-surface-3 hover:border-amber-500/50 text-text border-amber-500/30'
                   }`}
                   title="Select DNC Option"
                 >

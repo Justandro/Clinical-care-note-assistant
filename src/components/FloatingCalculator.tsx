@@ -403,7 +403,7 @@ export const FloatingCalculator: React.FC<FloatingCalculatorProps> = ({
             <button
               type="button"
               onClick={handleClear}
-              className="p-1.5 rounded text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
+              className="p-1.5 rounded text-neutral-400 hover:text-amber-300 hover:bg-neutral-800 transition-colors"
               title="Reset Calculator (C)"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -464,7 +464,7 @@ export const FloatingCalculator: React.FC<FloatingCalculatorProps> = ({
             type="button"
             id="btn-clear"
             onClick={handleClear}
-            className={`calc-btn p-2.5 rounded-lg bg-[#272a33] hover:bg-[#343844] active:scale-95 text-rose-400 font-bold text-sm transition-all shadow-sm ${
+            className={`calc-btn calc-btn-clear p-2.5 rounded-lg bg-rose-500/15 border border-rose-500/35 hover:bg-rose-500/25 hover:border-rose-400/60 active:scale-95 text-rose-400 font-bold text-sm transition-all shadow-sm ${
               activeButtonId === 'btn-clear' ? 'calc-btn-flash' : ''
             }`}
           >

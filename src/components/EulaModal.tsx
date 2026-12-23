@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 interface EulaModalProps {
   isOpen: boolean;
@@ -6,33 +6,51 @@ interface EulaModalProps {
 }
 
 export const EulaModal: React.FC<EulaModalProps> = ({ isOpen, onClose }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div
-      className="notepad-backdrop"
-      style={{ display: 'flex' }}
+      id="eulaOverlay"
+      className="notepad-overlay show"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="eula-modal-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="notepad-modal max-w-3xl max-h-[85vh] flex flex-col">
-        <div className="notepad-header flex items-center justify-between pb-3 border-b border-[#28303d]">
+      <div className="eula-modal-dialog" id="eula-modal-dialog">
+        <div className="eula-header flex items-center justify-between pb-3 border-b border-[#28303d]">
           <div className="flex items-center gap-2">
-            <span className="text-xl">📜</span>
-            <h3 className="m-0 text-base font-bold text-[#E2E8F0]">End User License Agreement (EULA)</h3>
+            <span className="emoji text-xl">📜</span>
+            <h3 id="eula-modal-title" className="m-0 text-base font-bold text-[#E2E8F0]">
+              End User License Agreement (EULA)
+            </h3>
           </div>
           <button
             type="button"
-            className="notepad-close"
+            id="eula-close-btn"
+            className="eula-close"
             onClick={onClose}
             title="Close"
+            aria-label="Close EULA"
           >
             ✕
           </button>
         </div>
-        
-        <div className="notepad-textarea flex-1 overflow-y-auto mt-4 p-4 text-sm text-neutral-300 space-y-4">
+
+        <div className="eula-body flex-1 overflow-y-auto mt-4 p-4 text-sm text-neutral-300 space-y-4">
           <p><strong>Software:</strong> Notes Assistant</p>
           <p><strong>Copyright © 2026 Authors/Owners:</strong> Andrew Navarro and Val Hykawy</p>
           <p>All Rights Reserved.</p>
